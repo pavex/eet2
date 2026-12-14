@@ -4,3 +4,5 @@ test/.cache/
 *.p12
 .env
 CLAUDE.local.md
+CLAUDE.md
+docs/specs/

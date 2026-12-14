@@ -2,7 +2,7 @@
 
 Stav 2026-12-14. Každý soubor `src/` a `test/` jednou větou. Přidání,
 přesun, přejmenování nebo smazání souboru mění tuto mapu ve stejném commitu
-([SPEC-CODE-LAYOUT](specs/code-layout.md) D-01).
+(SPEC-CODE-LAYOUT D-01).
 
 Tok odeslání tržby: `EET2Client.send()` → `SaleMessage.buildSignedMessage()`
 (podpis přes `Canonical`) → `fetch` na EET → `EET2Response.parseResponse()` →
@@ -62,5 +62,5 @@ lib/eet/
 ```
 
 Mimo `src/` a `test/`: `scripts/restyle.mjs` (typografie, `npm run style`),
-`esbuild.config.mjs` (bundle `dist/eet2.js`), `docs/specs/code-layout.md`,
+`esbuild.config.mjs` (bundle `dist/eet2.js`),
 `README.md` (česky, stránka repozitáře na GitHubu), `.gitattributes` (LF, fixture beze změn).

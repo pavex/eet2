@@ -7,13 +7,13 @@ import { test } from 'node:test'
 // Guards the layout of SPEC-CODE-LAYOUT where a wrong import would break it
 // silently: lib/ knows nothing of the application (L-11, L-15), isolated
 // platform I/O has one place (L-15), npm packages are only those allowed in
-// CLAUDE.md (I-07), the build makes only dist/ (L-02). Reads the files, runs
+// ISOLATED and CONFINED (I-07), the build makes only dist/ (L-02). Reads the files, runs
 // nothing. Lives in <repo>/test/; edit the constants below for the project.
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SRC = join(ROOT, 'src')
 // Each isolated module and the only files that may import it: the npm packages
-// allowed in CLAUDE.md (SPEC-CODE-LAYOUT I-07) stay behind one file each.
+// allowed in the project (SPEC-CODE-LAYOUT I-07) stay behind one file each.
 const ISOLATED: Record<string, string[]> = {
     'node-forge': ['lib/eet/CashRegisterCertificate.ts'],
     'xml-crypto': ['lib/eet/EET2Client/Canonical.ts']
@@ -48,7 +48,7 @@ test('confined npm packages are imported only in their own folders', () => {
 })
 
 
-test('src/ imports no npm package except those allowed in CLAUDE.md', () => {
+test('src/ imports no npm package except those allowed above', () => {
     const allowed = [...Object.keys(ISOLATED), ...Object.keys(CONFINED)]
     const wrong = packages().flatMap(({ file, names }) => names.filter(name => !allowed.includes(name)).map(name => `${file} -> ${name}`))
     assert.deepEqual(wrong, [])
