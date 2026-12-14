@@ -1,0 +1,3 @@
+# LF everywhere (SPEC-CODE-LAYOUT F-07); the signed fixture stays byte for byte.
+* text=auto eol=lf
+test/support/fixtures/** -text

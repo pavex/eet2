@@ -1,0 +1,30 @@
+{
+    "name": "eet2",
+    "version": "0.1.0",
+    "private": true,
+    "description": "EET 2.0 client (Czech sales registration from 2027): signed SOAP sale, verified confirmation, cash register certificate renewal",
+    "type": "module",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "build": "npm run typecheck && node esbuild.config.mjs",
+        "typecheck": "tsc --noEmit",
+        "test": "npm run build && npm run test:run",
+        "test:run": "node --import ./test/support/register.mjs --test \"test/**/*.test.ts\"",
+        "test:live": "node --env-file=test/live.env --import ./test/support/register.mjs --test \"test/**/*.test.ts\"",
+        "style": "node scripts/restyle.mjs",
+        "playground": "node dist/eet2.js"
+    },
+    "dependencies": {
+        "@xmldom/xmldom": "^0.9.12",
+        "node-forge": "^1.4.5",
+        "xml-crypto": "^6.4.0"
+    },
+    "devDependencies": {
+        "@types/node": "^22.20.8",
+        "@types/node-forge": "^1.3.14",
+        "esbuild": "^0.28.2",
+        "typescript": "^6.0.3"
+    }
+}
